@@ -1,7 +1,8 @@
 # AgriGuardian AI - Pathway ETL + Vector RAG Pipeline
 
-<<<<<<< HEAD
 **Production-Ready Agricultural Disease Prediction System** with real-time data processing, vector-based semantic search, and scalable streaming architecture.
+
+AgriGuardian AI is a real-time agricultural early-warning system that estimates crop disease risk *before* visible symptoms appear by continuously processing live environmental signals and agronomic context.
 
 This runtime no longer generates synthetic telemetry internally. Data ingestion is external-source driven via Kafka, HTTP polling, or file stream connectors.
 
@@ -143,12 +144,6 @@ await processor.start()
 - Actionable recommendations
 - Alert triggering on HIGH risk
 
-## 🔧 Installation & Setup
-
-### 1. Install Dependencies
-=======
-AgriGuardian AI is a real-time agricultural early-warning system that estimates crop disease risk *before* visible symptoms appear by continuously processing live environmental signals and agronomic context.
-
 ## Key features
 
 - **Live telemetry simulation** (for local/demo use):
@@ -208,13 +203,11 @@ source .venv/bin/activate
 ```
 
 ### 2) Install dependencies
->>>>>>> f70cdb55597f196a5314f4f73a2c27e177d0d099
 ```bash
 pip install -r requirements.txt
 ```
 
-<<<<<<< HEAD
-### 2. Database Setup
+### 3. Database Setup
 
 **SQLite (Development):**
 ```python
@@ -231,7 +224,7 @@ export DATABASE_URL="postgresql://user:password@localhost:5432/agriguardian"
 export ASYNC_DATABASE_URL="postgresql+asyncpg://user:password@localhost:5432/agriguardian"
 ```
 
-### 3. Initialize RAG Knowledge Base
+### 4. Initialize RAG Knowledge Base
 ```bash
 # Add markdown files to backend/knowledge/
 # Example: disease_management.md, crop_care.md, etc.
@@ -239,13 +232,13 @@ export ASYNC_DATABASE_URL="postgresql+asyncpg://user:password@localhost:5432/agr
 # Files are automatically indexed on first startup
 ```
 
-### 4. Optional: Enable LLM Integration
+### 5. Optional: Enable LLM Integration
 ```bash
 export OPENAI_API_KEY="sk-..."
 export OPENAI_MODEL="gpt-4o-mini"
 ```
 
-### 5. Run Application
+### 6. Run Application
 ```bash
 # Development with auto-reload
 uvicorn backend.api:app --reload --host 0.0.0.0 --port 8000
@@ -468,43 +461,6 @@ KAFKA_TOPIC=sensor-data
 ## 📝 License
 
 MIT
-=======
-### 3) (Optional) Configure LLM access
-If you want the assistant to use an LLM, copy the example env file and set your key:
-
-```bash
-cp .env.example .env
-```
->>>>>>> f70cdb55597f196a5314f4f73a2c27e177d0d099
-
-Set `OPENAI_API_KEY` in `.env`.
-
-> If no API key is provided, AgriGuardian AI will still run using retrieval and rule-based responses.
-
-### 4) Start the backend
-```bash
-uvicorn backend.api:app --reload --host 0.0.0.0 --port 8000
-```
-
-### 5) Open the dashboard
-- http://localhost:8000
-
-## API
-
-- `GET /api/health` — Health check
-- `GET /api/state` — Latest telemetry, history, and alerts
-- `POST /api/chat` — RAG assistant Q&A
-- `WS /ws` — Live telemetry and alert events
-
-## Pathway pipeline
-
-The Pathway-based streaming transformation pipeline is implemented in:
-
-- `backend/pathway_pipeline.py`
-
-It is responsible for converting raw telemetry events into higher-level signals used by the rest of the system, such as:
-- Rolling averages (to reduce noise)
-- Detected threshold events (e.g., sustained high humidity)
 - Derived context features that influence disease risk
 - Anomaly scores that can amplify risk under unusual conditions
 
@@ -531,3 +487,4 @@ This runs a standalone, runnable example of the Pathway table transformations us
 - The runtime loop is event-driven, with continuous updates and WebSocket push to the UI.
 - Risk logic is modular (`backend/risk_engine.py`) and can be replaced with an ML model.
 - Pathway examples are isolated in `backend/pathway_pipeline.py`.
+# Agriguardian_ai
